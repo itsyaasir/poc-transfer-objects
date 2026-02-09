@@ -2,19 +2,20 @@
 
 [move]
 version = 3
-manifest_digest = "FAB5D28BB9C48018A1C98D8C9FDDE7DD9C11ED9AB0F0A54FF36C696E45AEFCE1"
-deps_digest = "397E6A9F7A624706DBDFEE056CE88391A15876868FD18A88504DA74EB458D697"
+manifest_digest = "58468134FBD3A21E89E20E089F470FC31F97C49A954105A16BDB03C50FE62948"
+deps_digest = "52B406A7A21811BEF51751CF88DA0E76DAEFFEAC888D4F4060B1A72BBE7D8D35"
 dependencies = [
   { id = "Iota", name = "Iota" },
   { id = "IotaSystem", name = "IotaSystem" },
   { id = "MoveStdlib", name = "MoveStdlib" },
   { id = "Stardust", name = "Stardust" },
   { id = "child", name = "child" },
+  { id = "tf_components", name = "tf_components" },
 ]
 
 [[move.package]]
 id = "Iota"
-source = { git = "https://github.com/iotaledger/iota.git", rev = "e3c45c9370f14b8137fd1bb9d109d3563d416223", subdir = "crates/iota-framework/packages/iota-framework" }
+source = { git = "https://github.com/iotaledger/iota.git", rev = "4698c6723208e052a00c74602d2c8dc0efffe5de", subdir = "crates/iota-framework/packages/iota-framework" }
 
 dependencies = [
   { id = "MoveStdlib", name = "MoveStdlib" },
@@ -22,7 +23,7 @@ dependencies = [
 
 [[move.package]]
 id = "IotaSystem"
-source = { git = "https://github.com/iotaledger/iota.git", rev = "e3c45c9370f14b8137fd1bb9d109d3563d416223", subdir = "crates/iota-framework/packages/iota-system" }
+source = { git = "https://github.com/iotaledger/iota.git", rev = "4698c6723208e052a00c74602d2c8dc0efffe5de", subdir = "crates/iota-framework/packages/iota-system" }
 
 dependencies = [
   { id = "Iota", name = "Iota" },
@@ -31,11 +32,11 @@ dependencies = [
 
 [[move.package]]
 id = "MoveStdlib"
-source = { git = "https://github.com/iotaledger/iota.git", rev = "e3c45c9370f14b8137fd1bb9d109d3563d416223", subdir = "crates/iota-framework/packages/move-stdlib" }
+source = { git = "https://github.com/iotaledger/iota.git", rev = "4698c6723208e052a00c74602d2c8dc0efffe5de", subdir = "crates/iota-framework/packages/move-stdlib" }
 
 [[move.package]]
 id = "Stardust"
-source = { git = "https://github.com/iotaledger/iota.git", rev = "e3c45c9370f14b8137fd1bb9d109d3563d416223", subdir = "crates/iota-framework/packages/stardust" }
+source = { git = "https://github.com/iotaledger/iota.git", rev = "4698c6723208e052a00c74602d2c8dc0efffe5de", subdir = "crates/iota-framework/packages/stardust" }
 
 dependencies = [
   { id = "Iota", name = "Iota" },
@@ -53,21 +54,27 @@ dependencies = [
   { id = "Stardust", name = "Stardust" },
 ]
 
+[[move.package]]
+id = "tf_components"
+source = { local = "../tf_components" }
+
+dependencies = [
+  { id = "Iota", name = "Iota" },
+  { id = "IotaSystem", name = "IotaSystem" },
+  { id = "MoveStdlib", name = "MoveStdlib" },
+  { id = "Stardust", name = "Stardust" },
+  { id = "child", name = "child" },
+]
+
 [move.toolchain-version]
-compiler-version = "1.4.1"
+compiler-version = "1.14.1"
 edition = "2024.beta"
 flavor = "iota"
 
 [env]
 
 [env.localnet]
-chain-id = "bda127a3"
-original-published-id = "0xe4b3a4b0d6eec0264d2f4012351c60e51182ce7a9b38602e4384dbaeedbb8e18"
-latest-published-id = "0xe4b3a4b0d6eec0264d2f4012351c60e51182ce7a9b38602e4384dbaeedbb8e18"
-published-version = "1"
-
-[env.testnet]
-chain-id = "2304aa97"
-original-published-id = "0x34706e00a71fa0abf48b2a918721d8028b218c97b2f120dd2fade661b507dfcd"
-latest-published-id = "0x34706e00a71fa0abf48b2a918721d8028b218c97b2f120dd2fade661b507dfcd"
+chain-id = "8b0bc6d2"
+original-published-id = "0x6576cf080cab53d1ed2af0e448777329b4871b0a9ea98b6944e8bbddd65b379f"
+latest-published-id = "0x6576cf080cab53d1ed2af0e448777329b4871b0a9ea98b6944e8bbddd65b379f"
 published-version = "1"
